@@ -2,8 +2,9 @@
 AutoUpdate=registry
 Image=quay.io/cockpit/ws:latest
 UserNS=auto
-ContainerName=cockpit-ws
+ContainerName=cockpit-bastion
 Network=caddy.network
+Volume=/etc/cockpit/cockpit.conf:/etc/cockpit/cockpit.conf:ro,Z
 
 [Service]
 Restart=always

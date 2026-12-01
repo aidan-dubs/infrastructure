@@ -4,9 +4,20 @@ set lists
 set unstable
 
 [private]
-q-restart: (common::q-restart "cockpit-ws")
+q-restart: (common::q-restart "cockpit-bastion")
 
-install: install-quadlet install-caddyfile
+install: install-config install-quadlet install-caddyfile
+
+[cache(inputs=["./cockpit.conf"])]
+[private]
+[script]
+install-config:
+    TMPFILE=$(mktemp --suffix .conf) || exit 1
+    trap 'rm -f "$TMPFILE"' EXIT
+
+    envsubst '$DOMAIN' < ./cockpit.conf > $TMPFILE
+    sudo install -CD -m 644 -o root -g root $TMPFILE /etc/cockpit/cockpit.conf
+    just q-restart
 
 [cache(inputs=split(`find ./quadlets/ -type f`, "\n"))]
 [private]
