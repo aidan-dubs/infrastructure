@@ -1,0 +1,14 @@
+[Container]
+AutoUpdate=registry
+Image=quay.io/cockpit/ws:latest
+UserNS=auto
+ContainerName=cockpit-ws-quad
+Network=caddy.network
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
+[Install]
+WantedBy=default.target

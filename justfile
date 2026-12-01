@@ -12,12 +12,13 @@ mod open-webui
 mod openproject
 mod openspeedtest
 mod secrets
+mod cockpit
 
 help:
     @just --list
 
 [default]
-all: secrets::install authentik::install caddy::install netbird::install openspeedtest::install  forgejo::install open-webui::install openproject::install homarr::install forgejo-runner::install common::post 
+all: secrets::install authentik::install caddy::install cockpit::install netbird::install openspeedtest::install  forgejo::install open-webui::install openproject::install homarr::install forgejo-runner::install common::post 
 
 regen-mods:
     for d in */; do [ -f "$d/justfile" ] && echo "mod ${d%/}"; done > mods.just
