@@ -1,3 +1,6 @@
 import private cockpit {
-    reverse_proxy cockpit-ws-quad:9090
+    reverse_proxy cockpit-ws:9090
+    transport http {
+            tls_insecure_skip_verify
+        }
 }

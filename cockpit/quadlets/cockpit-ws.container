@@ -2,7 +2,7 @@
 AutoUpdate=registry
 Image=quay.io/cockpit/ws:latest
 UserNS=auto
-ContainerName=cockpit-ws-quad
+ContainerName=cockpit-ws
 Network=caddy.network
 
 [Service]
