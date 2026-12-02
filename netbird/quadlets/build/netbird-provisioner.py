@@ -85,13 +85,14 @@ print("Getting accounts")
 accounts_r = requests.get(f"{nb_api}/accounts", headers=headers)
 
 accounts_j = accounts_r.json()
+account = accounts_j[0] if isinstance(accounts_j, list) else accounts_j
 
 
-account_id = accounts_j[0]["id"]
+account_id = account["id"]
 
 
 print("Getting account settings")
-account_settings = accounts_j[0]["settings"]
+account_settings = account["settings"]
 
 if not account_settings.get("extra"):
     account_settings["extra"] = {}
