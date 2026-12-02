@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
+from datetime import datetime, timedelta, timezone
 import os
-import requests
 from pathlib import Path
 import time
+
+import requests
 
 
 def check_response(response):
@@ -44,6 +46,7 @@ netbird_bootstrap_pass = Path(
     "/run/secrets/netbird-bootstrap-pass").read_text(encoding="utf-8")
 
 token_file = Path("/pat/token")
+provisioner_token_name = "netbird-provisioner"
 token = ""
 
 start = time.monotonic()
@@ -68,9 +71,6 @@ if not token_file.is_file() or not token_file.read_text().strip():
         "pat_expire_in": 7
     })
 
-    print(setup_resp.request)
-
-    print(setup_resp.status_code, setup_resp.text, flush=True)
     check_response(setup_resp)
 
     setup_json = setup_resp.json()
@@ -87,6 +87,61 @@ headers = {
     "Accept": "application/json",
     "Authorization": f"Token {token}",
 }
+
+users_r = requests.get(f"{nb_api}/users", headers=headers)
+users_j = response_list(users_r)
+owner = next(
+    (user for user in users_j if user.get("email") == f"nbadmin@{domain}"),
+    None,
+)
+if owner is None:
+    raise RuntimeError(f"Could not find NetBird owner nbadmin@{domain}")
+
+tokens_url = f"{nb_api}/users/{owner['id']}/tokens"
+tokens_r = requests.get(tokens_url, headers=headers)
+tokens_j = response_list(tokens_r)
+provisioner_tokens = [
+    (
+        item,
+        datetime.fromisoformat(
+            item["expiration_date"].replace("Z", "+00:00")
+        ),
+    )
+    for item in tokens_j
+    if item.get("name") == provisioner_token_name
+]
+
+renew_token = not provisioner_tokens
+if provisioner_tokens:
+    _, expiration = max(
+        provisioner_tokens,
+        key=lambda item: item[1],
+    )
+    renew_token = expiration <= datetime.now(timezone.utc) + timedelta(days=30)
+
+if renew_token:
+    token_r = requests.post(
+        tokens_url,
+        headers=headers,
+        json={"name": provisioner_token_name, "expires_in": 365},
+    )
+    check_response(token_r)
+    token_j = token_r.json()
+    if not isinstance(token_j, dict):
+        raise RuntimeError("Unexpected token creation response")
+    new_token = token_j.get("plain_token")
+    if not isinstance(new_token, str) or not new_token:
+        raise RuntimeError(
+            "Token creation response did not contain a plain token"
+        )
+
+    token_tmp = token_file.with_suffix(".tmp")
+    token_tmp.write_text(new_token, encoding="utf-8")
+    token_tmp.chmod(0o600)
+    token_tmp.replace(token_file)
+    token = new_token
+    headers["Authorization"] = f"Token {token}"
+    print("Created 365-day NetBird provisioner PAT")
 
 print("Getting identity-providers")
 
@@ -155,11 +210,6 @@ else:
         json=authentik_provider,
     )
 check_response(provider_r)
-
-
-users_r = requests.get(f"{nb_api}/users", headers=headers)
-
-users_j = response_list(users_r)
 
 
 for user in users_j:
