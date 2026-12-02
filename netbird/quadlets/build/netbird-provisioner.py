@@ -117,7 +117,7 @@ authentik_provider = {
 
 if idp_id is not None:
     print("Updating identity-providers")
-    requests.put(f"{nb_api}/identity-providers",
+    requests.put(f"{nb_api}/identity-providers/{idp_id}",
                  headers=headers, json=authentik_provider)
 else:
     print("Creating identity-provider")
