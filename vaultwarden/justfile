@@ -1,0 +1,35 @@
+mod common '../common/justfile'
+
+set lists
+set unstable
+
+[private]
+q-restart: (common::q-restart "vaultwarden")
+
+install: install-quadlet install-caddyfile install-auth
+
+[cache(inputs=split(`find ./quadlets/ -type f`, "\n"))]
+[private]
+[script]
+install-quadlet:
+    just common install-quadlet vaultwarden
+    just q-restart
+
+[cache(inputs=split(`find ./ -type f -name '*.caddy'`, "\n"))]
+[private]
+[script]
+install-caddyfile:
+    just common install-caddyfile vaultwarden
+
+[cache(inputs=split(`find ./authentik/ -type f`, "\n"))]
+[private]
+[script]
+install-auth:
+    just common install-auth vaultwarden
+
+[script]
+rotate-oidc-secrets: install-auth
+    sudo systemctl stop podman-secret-gen@vaultwarden-oauth-client-secret.service podman-secret-gen@vaultwarden-oauth-client-id.service auth-worker
+    sudo podman secret rm vaultwarden-oauth-client-secret vaultwarden-oauth-client-id
+    just q-restart
+    just common::q-restart "auth-worker auth-secrets"

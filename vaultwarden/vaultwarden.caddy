@@ -1,0 +1,3 @@
+import public vault {
+    reverse_proxy vaultwarden:80
+}
