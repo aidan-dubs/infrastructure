@@ -45,7 +45,10 @@ entries:
           ]
       redirect_uris:
         - matching_mode: strict
-          url: !Format ["https://vault.%s/sso-connector.html", !Env DOMAIN]
+          url: !Format [
+            "https://vault.%s/identity/connect/oidc-signin",
+            !Env DOMAIN,
+          ]
       signing_key:
         !Find [
           authentik_crypto.certificatekeypair,
