@@ -10,7 +10,7 @@ forgejo forgejo-cli actions register \
     --config /etc/forgejo/app.ini \
     --work-path /var/lib/forgejo \
     --name runner \
-    --seccret-file /run/secrets/forgejo-runner-token
+    --secret-file /run/secrets/forgejo-runner-token
 
 if [ -n "$ID" ]; then
     SUBCMD="update-oauth --id $ID"
