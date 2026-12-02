@@ -8,6 +8,7 @@ Volume=/etc/cockpit/cockpit.conf:/etc/cockpit/cockpit.conf:ro,Z
 
 [Service]
 Restart=always
+TimeoutStartSec=180
 
 [Install]
 WantedBy=default.target

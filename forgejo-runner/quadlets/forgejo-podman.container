@@ -1,6 +1,7 @@
 [Container]
 ContainerName=forgejo-podman
-Image=forgejo-podman.build
+Image=localhost/forgejo-podman:latest
+Pull=never
 Exec=podman system service --time=0 unix:///run/podman/podman.sock
 AddCapability=All
 AddDevice=/dev/loop-control

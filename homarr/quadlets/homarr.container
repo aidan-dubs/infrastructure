@@ -38,6 +38,7 @@ After=podman-secret-gen@homarr-oauth-client-secret.service
 
 [Service]
 Restart=always
+TimeoutStartSec=180
 
 [Install]
 WantedBy=default.target

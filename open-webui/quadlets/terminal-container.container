@@ -2,7 +2,8 @@
 ContainerName=terminal-container
 Environment=OPEN_TERMINAL_API_KEY=apikey "OPEN_TERMINAL_EXECUTE_DESCRIPTION=user on a Feora server"
 HostName=fedora-container
-Image=terminal-container.build
+Image=localhost/terminal-container:latest
+Pull=never
 
 [Unit]
 After=open-webui.container

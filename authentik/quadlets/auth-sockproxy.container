@@ -16,3 +16,6 @@ WantedBy=authentik.target
 
 [Unit]
 PartOf=authentik.target
+
+[Service]
+TimeoutStartSec=180

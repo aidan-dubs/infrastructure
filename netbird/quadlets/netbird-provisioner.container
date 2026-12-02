@@ -1,5 +1,6 @@
 [Container]
-Image=netbird-provisioner.build
+Image=localhost/netbird-provisioner:latest
+Pull=never
 Secret=netbird-oauth-client-secret
 Secret=netbird-oauth-client-id
 Secret=netbird-bootstrap-pass
@@ -11,9 +12,6 @@ Network=netbird.network
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-
-[Install]
-WantedBy=default.target
 
 [Unit]
 

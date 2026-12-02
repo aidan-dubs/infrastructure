@@ -58,7 +58,6 @@ Tmpfs=/cache:mode=1777,size=512M
 After=olla.container
 
 Wants=authentik.target
-After=authentik.target
 Requires=caddy.service
 After=caddy.service
 

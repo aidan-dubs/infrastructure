@@ -28,6 +28,7 @@ ReloadCmd=ak shell -c "from authentik.blueprints.models import BlueprintInstance
 
 [Service]
 Restart=always
+TimeoutStartSec=180
 
 [Install]
 WantedBy=default.target

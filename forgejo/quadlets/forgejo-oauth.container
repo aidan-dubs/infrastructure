@@ -1,6 +1,7 @@
 [Container]
 ContainerName=forgejo-oauth
-Image=forgejo-oauth.build
+Image=localhost/forgejo-oauth:latest
+Pull=never
 UserNS=auto
 Volume=/etc/forgejo:/etc/forgejo:z,U
 Volume=/var/lib/forgejo:/var/lib/forgejo:z,U
@@ -17,8 +18,6 @@ Type=oneshot
 RemainAfterExit=yes
 
 [Unit]
-PartOf=forgejo.service
-
 Wants=authentik.target
 After=authentik.target
 Wants=caddy.container
@@ -39,6 +38,3 @@ After=podman-secret-gen@forgejo-oauth-client-secret.service
 After=podman-secret-gen@forgejo-internal-token.service
 After=podman-secret-gen@forgejo-oauth2-jwt-secret.service
 After=podman-secret-gen@forgejo-lfs-jwt-secret.service
-
-[Install]
-WantedBy=default.target

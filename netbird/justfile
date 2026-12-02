@@ -6,7 +6,7 @@ set lists
 set unstable
 
 [private]
-q-restart: (common::q-restart "netbird-server netbird-dashboard netbird-provisioner netbird-provisioner-build")
+q-restart: (common::q-restart "netbird-server netbird-dashboard")
 
 install: install-config install-quadlet install-tmpfiles install-caddyfile
 
@@ -58,3 +58,6 @@ reset:
     sudo systemctl stop netbird-server netbird-dashboard netbird-provisioner
     sudo podman volume rm netbird-data netbird-pat
     sudo systemctl start netbird-server netbird-dashboard netbird-provisioner-build netbird-provisioner
+
+provision:
+    sudo systemctl restart netbird-provisioner

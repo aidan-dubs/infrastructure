@@ -21,7 +21,6 @@ WantedBy=default.target
 
 [Unit]
 Wants=authentik.target
-After=authentik.target
 Wants=caddy.service
 After=caddy.service
 

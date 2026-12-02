@@ -4,7 +4,7 @@ set lists
 set unstable
 
 [private]
-q-restart: (common::q-restart "forgejo forgejo-oauth")
+q-restart: (common::q-restart "forgejo")
 
 install: install-config install-quadlet install-tmpfiles install-caddyfile
 
@@ -53,4 +53,13 @@ install-auth:
     just common install-auth forgejo
 
 restart:
-    sudo systemctl restart forgejo-oauth forgejo
+    sudo systemctl restart forgejo
+
+provision:
+    #!/usr/bin/env bash
+    set -e
+    sudo systemctl stop forgejo
+    provision_status=0
+    sudo systemctl restart forgejo-oauth || provision_status=$?
+    sudo systemctl start forgejo
+    exit "$provision_status"

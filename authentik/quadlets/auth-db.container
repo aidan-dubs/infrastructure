@@ -16,6 +16,7 @@ UserNS=auto
 
 [Service]
 Restart=always
+TimeoutStartSec=180
 
 [Install]
 WantedBy=default.target
