@@ -12,8 +12,8 @@ Environment=SIGNUPS_ALLOWED=false
 Environment=SSO_ENABLED=true
 Environment=SSO_ONLY=true
 Environment=SSO_SIGNUPS_ALLOWED=true
-Environment=SSO_SIGNUPS_MATCH_EMAIL=true
-Environment=SSO_ALLOW_UNKNOWN_EMAIL_VERIFICATION=false
+Environment=SSO_SIGNUPS_MATCH_EMAIL=false
+Environment=SSO_ALLOW_UNKNOWN_EMAIL_VERIFICATION=true
 Environment=SSO_AUTHORITY=https://auth.${DOMAIN}/application/o/vaultwarden/
 Environment="SSO_SCOPES=profile email offline_access"
 Environment=SSO_PKCE=true
