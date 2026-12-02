@@ -5,6 +5,27 @@ from pathlib import Path
 import time
 
 
+def check_response(response):
+    try:
+        response.raise_for_status()
+    except requests.exceptions.HTTPError as error:
+        raise requests.exceptions.HTTPError(
+            f"{error}\nResponse body: {response.text}",
+            response=response,
+        ) from error
+
+
+def response_list(response):
+    check_response(response)
+    data = response.json()
+    if not isinstance(data, list) or any(
+            not isinstance(item, dict) for item in data):
+        raise RuntimeError(
+            f"Unexpected response from {response.url}: "
+            f"{response.status_code} {response.text}")
+    return data
+
+
 domain = os.getenv('DOMAIN')
 
 
@@ -50,7 +71,7 @@ if not token_file.is_file() or not token_file.read_text().strip():
     print(setup_resp.request)
 
     print(setup_resp.status_code, setup_resp.text, flush=True)
-    setup_resp.raise_for_status()
+    check_response(setup_resp)
 
     setup_json = setup_resp.json()
     token = setup_json.get("personal_access_token")
@@ -72,9 +93,7 @@ print("Getting identity-providers")
 idps_r = requests.get(f"{nb_api}/identity-providers", headers=headers)
 
 
-idps_j = idps_r.json()
-if isinstance(idps_j, dict):
-    idps_j = [idps_j]
+idps_j = response_list(idps_r)
 
 idp_id = next(
     (item["id"] for item in idps_j if item.get("name") == idp_name),
@@ -84,15 +103,18 @@ idp_id = next(
 print("Getting accounts")
 accounts_r = requests.get(f"{nb_api}/accounts", headers=headers)
 
-accounts_j = accounts_r.json()
-account = accounts_j[0] if isinstance(accounts_j, list) else accounts_j
+accounts_j = response_list(accounts_r)
+if not accounts_j or not {"id", "settings"}.issubset(accounts_j[0]):
+    raise RuntimeError(
+        f"Unexpected response from {accounts_r.url}: "
+        f"{accounts_r.status_code} {accounts_r.text}")
 
 
-account_id = account["id"]
+account_id = accounts_j[0]["id"]
 
 
 print("Getting account settings")
-account_settings = account["settings"]
+account_settings = accounts_j[0]["settings"]
 
 if not account_settings.get("extra"):
     account_settings["extra"] = {}
@@ -107,7 +129,7 @@ settings_r = requests.put(f"{nb_api}/accounts/{account_id}",
                           headers=headers, json={"settings": account_settings})
 
 print(settings_r.status_code, settings_r.text)
-settings_r.raise_for_status()
+check_response(settings_r)
 
 authentik_provider = {
     "type": "oidc",
@@ -120,22 +142,29 @@ authentik_provider = {
 
 if idp_id is not None:
     print("Updating identity-providers")
-    requests.put(f"{nb_api}/identity-providers/{idp_id}",
-                 headers=headers, json=authentik_provider)
+    provider_r = requests.put(
+        f"{nb_api}/identity-providers/{idp_id}",
+        headers=headers,
+        json=authentik_provider,
+    )
 else:
     print("Creating identity-provider")
-    requests.post(f"{nb_api}/identity-providers",
-                  headers=headers, json=authentik_provider)
+    provider_r = requests.post(
+        f"{nb_api}/identity-providers",
+        headers=headers,
+        json=authentik_provider,
+    )
+check_response(provider_r)
 
 
 users_r = requests.get(f"{nb_api}/users", headers=headers)
 
-users_j = users_r.json()
+users_j = response_list(users_r)
 
 
 for user in users_j:
     if user["role"] != "admin" and user["role"] != "owner":
-        requests.put(
+        user_r = requests.put(
             f"{nb_api}/users/{user['id']}",
             headers=headers,
             json={
@@ -143,4 +172,5 @@ for user in users_j:
                 "auto_groups": [],
                 "is_blocked": False
             }
-        ).raise_for_status()
+        )
+        check_response(user_r)
