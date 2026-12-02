@@ -73,6 +73,8 @@ idps_r = requests.get(f"{nb_api}/identity-providers", headers=headers)
 
 
 idps_j = idps_r.json()
+if isinstance(idps_j, dict):
+    idps_j = [idps_j]
 
 idp_id = next(
     (item["id"] for item in idps_j if item.get("name") == idp_name),
