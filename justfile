@@ -3,6 +3,7 @@ set unstable
 
 mod authentik
 mod caddy
+mod cockpit
 mod common
 mod forgejo
 mod forgejo-runner
@@ -12,14 +13,14 @@ mod open-webui
 mod openproject
 mod openspeedtest
 mod secrets
-mod cockpit
+mod syncthing
 mod vaultwarden
 
 help:
     @just --list
 
 [default]
-all: secrets::install authentik::install caddy::install cockpit::install netbird::install openspeedtest::install forgejo::install open-webui::install openproject::install homarr::install vaultwarden::install forgejo-runner::install common::post
+all: secrets::install authentik::install caddy::install cockpit::install netbird::install openspeedtest::install forgejo::install open-webui::install openproject::install homarr::install vaultwarden::install forgejo-runner::install syncthing::install common::post
 
 regen-mods:
     for d in */; do [ -f "$d/justfile" ] && echo "mod ${d%/}"; done > mods.just
