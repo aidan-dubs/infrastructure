@@ -7,7 +7,7 @@ UserNS=keep-id
 Environment=STHOMEDIR=/var/syncthing/config
 Environment=STGUIADDRESS=127.0.0.1:1%U
 SecurityLabelDisable=true
-Volume=%S/syncthing:/var/syncthing/config:Z
+Volume=%S/syncthing:/var/syncthing/config
 Volume=%h:%h:Z
 
 [Unit]
