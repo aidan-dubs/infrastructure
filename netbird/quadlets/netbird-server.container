@@ -13,12 +13,13 @@ Network=netbird.network
 
 [Service]
 Restart=always
+TimeoutStartSec=300
 
 [Install]
 WantedBy=default.target
 
 [Unit]
-Requires=netbird-dashboard.service
+Wants=netbird-dashboard.service
 After=netbird-dashboard.service
 
 Requires=podman-secret-gen@netbird-encryption-key.service
