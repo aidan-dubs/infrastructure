@@ -32,7 +32,7 @@ ExecStartPost=/bin/sh -c ' \
   st_cli config gui raw-address set "127.0.0.1:1%U"; \
   st_cli config defaults folder path set "%h/"; \
   st_cli config defaults folder fswatcher-enabled set true; \
-  st_cli config defaults folder rescan-interval-s set 3600; \
+  st_cli config defaults folder rescan-intervals set 3600; \
   st_cli config defaults folder ignore-perms set true; \
   st_cli config defaults folder versioning type set staggered; \
   st_cli config folders add --id "Documents" --label "Documents" --path "%h/Documents"; \
