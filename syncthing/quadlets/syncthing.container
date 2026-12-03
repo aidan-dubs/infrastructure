@@ -35,9 +35,9 @@ ExecStartPost=/bin/sh -c ' \
   st_cli config defaults folder rescan-intervals set 3600; \
   st_cli config defaults folder ignore-perms set true; \
   st_cli config defaults folder versioning type set staggered; \
-  st_cli config folders add --id "Documents" --label "Documents" --path "%h/Documents"; \
-  st_cli config folders add --id "Pictures" --label "Pictures" --path "%h/Pictures"; \
-  st_cli config folders add --id "Templates" --label "Templates" --path "%h/Templates"; \
+  st_cli config folders add --id "Documents" --label "Documents" --path "%h/Documents" || true; \
+  st_cli config folders add --id "Pictures" --label "Pictures" --path "%h/Pictures" || true; \
+  st_cli config folders add --id "Templates" --label "Templates" --path "%h/Templates" || true; \
   st_cli config options raw-listen-addresses set "tcp://0.0.0.0:0" "quic://0.0.0.0:0" "dynamic+https://syncthing.net"; \
   touch "$SENTINEL"; \
 '
