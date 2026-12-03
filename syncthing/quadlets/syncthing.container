@@ -21,15 +21,13 @@ TimeoutStartSec=90
 
 ExecStartPost=/bin/sh -c ' \
   set -e; \
-  SENTINEL="%S/syncthing/.bootstrapped"; \
-  [ -f "$SENTINEL" ] && exit 0; \
   st_cli() { /usr/bin/podman exec syncthing syncthing cli "$@"; }; \
   for i in $(seq 1 60); do \
     st_cli show system >/dev/null 2>&1 && break; \
     sleep 1; \
   done; \
   st_cli show system >/dev/null; \
-  st_cli config gui raw-address set "127.0.0.1:1%U"; \
+  st_cli config gui raw-address set "0.0.0.0:1%U"; \
   st_cli config defaults folder path set "%h/"; \
   st_cli config defaults folder fswatcher-enabled set true; \
   st_cli config defaults folder rescan-intervals set 3600; \
@@ -38,8 +36,6 @@ ExecStartPost=/bin/sh -c ' \
   st_cli config options raw-listen-addresses 0 set "tcp://0.0.0.0:0" 2>/dev/null || st_cli config options raw-listen-addresses add "tcp://0.0.0.0:0"; \
   st_cli config options raw-listen-addresses 1 set "quic://0.0.0.0:0" 2>/dev/null || st_cli config options raw-listen-addresses add "quic://0.0.0.0:0"; \
   st_cli config options raw-listen-addresses 2 set "dynamic+https://syncthing.net" 2>/dev/null || st_cli config options raw-listen-addresses add "dynamic+https://syncthing.net"; \
-
-  touch "$SENTINEL"; \
 '
 
 [Install]
