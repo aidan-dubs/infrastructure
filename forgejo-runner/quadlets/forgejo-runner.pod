@@ -1,3 +1,13 @@
 [Pod]
 PodName=forgejo-runner
 UserNS=host
+
+
+[Unit]
+Wants=forgejo.service
+After=forgejo.service
+Wants=caddy.service
+After=caddy.service
+
+[Install]
+WantedBy=default.target
