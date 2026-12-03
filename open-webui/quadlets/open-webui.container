@@ -58,7 +58,7 @@ Tmpfs=/cache:mode=1777,size=512M
 After=olla.container
 
 Wants=authentik.target
-Requires=caddy.service
+Wants=caddy.service
 After=caddy.service
 
 Requires=podman-secret-gen@open-webui-secret-key.service

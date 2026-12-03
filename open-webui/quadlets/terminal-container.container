@@ -5,6 +5,11 @@ HostName=fedora-container
 Image=localhost/terminal-container:latest
 Pull=never
 
+[Service]
+TimeoutStartSec=600
+Restart=always
+RestartSec=60s
+
 [Unit]
 After=open-webui.container
 

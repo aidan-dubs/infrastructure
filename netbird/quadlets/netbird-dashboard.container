@@ -22,7 +22,7 @@ WantedBy=default.target
 
 [Unit]
 Wants=authentik.target
-Requires=caddy.service
+Wants=caddy.service
 After=caddy.service
 
 Requires=podman-secret-gen@netbird-oauth-client-id.service

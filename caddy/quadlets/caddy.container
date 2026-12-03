@@ -1,6 +1,5 @@
 [Container]
 AddCapability=NET_ADMIN
-AutoUpdate=registry
 ContainerName=caddy
 UserNS=auto
 Image=localhost/caddy:latest
@@ -24,9 +23,12 @@ Notify=false
 
 [Service]
 Restart=always
-TimeoutStartSec=90
+Restart=RestartSec=5s
+TimeoutStartSec=300
 
 [Unit]
+Requires=caddy-network.service
+
 Requires=podman-secret-exists@cloudflare_api_token.service
 After=podman-secret-exists@cloudflare_api_token.service
 
