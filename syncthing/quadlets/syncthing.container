@@ -6,6 +6,7 @@ Network=host
 User=%U:%G
 UserNS=keep-id
 Environment=STHOMEDIR=/var/syncthing/config
+Environment=STGUIADDRESS=
 Environment=STNODEFAULTFOLDER=true
 SecurityLabelDisable=true
 Volume=%S/syncthing:/var/syncthing/config
