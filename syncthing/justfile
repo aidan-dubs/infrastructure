@@ -1,0 +1,14 @@
+mod common '../common/justfile'
+
+set lists
+set unstable
+
+install: install-quadlet
+
+[cache(inputs=split(`find ./quadlets/ -type f`, "\n"))]
+[private]
+[script]
+install-quadlet:
+    echo "Installing syncthing user quadlets"
+    sudo mkdir -p /etc/containers/systemd/users/
+    sudo cp -r ./quadlets/* /etc/containers/systemd/users/

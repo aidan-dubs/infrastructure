@@ -1,0 +1,38 @@
+[Container]
+Image=docker.io/syncthing/syncthing:latest
+AutoUpdate=registry
+Network=host
+User=%U:%G
+UserNS=keep-id
+Environment=STHOMEDIR=/var/syncthing/config
+Environment=STGUIADDRESS=127.0.0.1:1%U
+SecurityLabelDisable=true
+Volume=%S/syncthing:/var/syncthing/config:Z
+Volume=%h:%h:Z
+
+[Unit]
+ConditionUser=!root
+
+[Service]
+Restart=always
+TimeoutStartSec=90
+
+ExecStartPost=/bin/sh -c '\
+  SENTINEL="%S/syncthing/.bootstrapped"; \
+  [ -f "$SENTINEL" ] && exit 0; \
+  for i in $$(seq 1 60); do /usr/bin/podman exec systemd-%N syncthing cli show system >/dev/null 2>&1 && break; sleep 1; done; \
+  /usr/bin/podman exec systemd-%N syncthing cli show system >/dev/null 2>&1 || exit 1; \
+  /usr/bin/podman exec systemd-%N syncthing cli config gui raw-address set "127.0.0.1:1%U" && \
+  /usr/bin/podman exec systemd-%N syncthing cli config defaults folder path set "%h/" && \
+  /usr/bin/podman exec systemd-%N syncthing cli config defaults folder fswatcher-enabled set true && \
+  /usr/bin/podman exec systemd-%N syncthing cli config defaults folder rescan-interval-s set 3600 && \
+  /usr/bin/podman exec systemd-%N syncthing cli config defaults folder ignore-perms set true && \
+  /usr/bin/podman exec systemd-%N syncthing cli config defaults folder versioning type set staggered && \
+  /usr/bin/podman exec systemd-%N syncthing cli config folders add --id "Documents" --label "Documents" --path "%h/Documents" && \
+  /usr/bin/podman exec systemd-%N syncthing cli config folders add --id "Pictures" --label "Pictures" --path "%h/Pictures" && \
+  /usr/bin/podman exec systemd-%N syncthing cli config folders add --id "Templates" --label "Templates" --path "%h/Templates" && \
+  /usr/bin/podman exec systemd-%N syncthing cli config options raw-listen-addresses set "tcp://0.0.0.0:0" "quic://0.0.0.0:0" "dynamic+https://syncthing.net" && \
+  touch "$SENTINEL"'
+
+[Install]
+WantedBy=default.target
