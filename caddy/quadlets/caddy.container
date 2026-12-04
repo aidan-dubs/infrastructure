@@ -25,7 +25,7 @@ Notify=false
 
 [Service]
 Restart=always
-Restart=RestartSec=5s
+RestartSec=5s
 TimeoutStartSec=300
 
 [Unit]
