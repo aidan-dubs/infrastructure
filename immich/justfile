@@ -4,7 +4,7 @@ set lists
 set unstable
 
 [private]
-q-restart: (common::q-restart "immich-server immich-ml immich-db")
+q-restart: (common::q-restart "immich-server immich-ml immich-db immich-redis immich-provision")
 
 install: install-config install-quadlet install-tmpfiles install-caddyfile
 
