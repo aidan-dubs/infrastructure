@@ -8,6 +8,7 @@ mod common
 mod forgejo
 mod forgejo-runner
 mod homarr
+mod immich
 mod netbird
 mod open-webui
 mod openproject
@@ -20,7 +21,7 @@ help:
     @just --list
 
 [default]
-all: secrets::install authentik::install caddy::install cockpit::install netbird::install openspeedtest::install forgejo::install open-webui::install openproject::install homarr::install vaultwarden::install forgejo-runner::install syncthing::install common::post
+all: secrets::install authentik::install caddy::install cockpit::install netbird::install openspeedtest::install forgejo::install open-webui::install openproject::install homarr::install vaultwarden::install forgejo-runner::install syncthing::install immich::install common::post
 
 regen-mods:
     for d in */; do [ -f "$d/justfile" ] && echo "mod ${d%/}"; done > mods.just
