@@ -18,8 +18,8 @@ Restart=always
 
 [Unit]
 
-BindsTo=immich-server.container
-After=immich-server.container
+BindsTo=immich-provision.container
+After=immich-provision.container
 
 Requires=podman-secret-gen@immich-db-password.service
 After=podman-secret-gen@immich-db-password.service
