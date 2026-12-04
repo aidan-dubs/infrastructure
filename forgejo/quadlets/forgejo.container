@@ -6,6 +6,7 @@ UserNS=auto
 #Exec=forgejo web --config /etc/forgejo/app.ini --work-path /var/lib/forgejo
 PublishPort=2222:2222
 Volume=/var/lib/forgejo:/var/lib/forgejo:z,U
+Volume=/etc/forgejo:/etc/forgejo:z,U
 Secret=forgejo-secret-key
 Secret=forgejo-internal-token
 Secret=forgejo-oauth2-jwt-secret
