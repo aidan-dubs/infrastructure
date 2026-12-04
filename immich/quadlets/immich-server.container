@@ -6,6 +6,7 @@ Image=ghcr.io/immich-app/immich-server:v3
 Volume=immich-library.volume:/data
 Volume=/etc/localtime:/etc/localtime:ro
 Environment=DB_HOSTNAME=immich-db
+Environment=REDIS_HOSTNAME=immich-redis
 Secret=immich-db-password,type=env,target=DB_PASSWORD
 AddDevice=nvidia.com/gpu=all
 Volume=immich-config.volume:/etc/immich:ro
