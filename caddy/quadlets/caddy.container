@@ -1,7 +1,7 @@
 [Container]
 AddCapability=NET_ADMIN
 ContainerName=caddy
-UserNS=auto
+UserNS=auto:size=65536
 Image=localhost/caddy:latest
 Network=host
 DNS=10.12.0.1
