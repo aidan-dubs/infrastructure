@@ -18,8 +18,7 @@
 }
 
 (netbird_only) {
-	@denied not remote_ip 10.12.0.1
-	respond @denied "Forbidden from {remote_host}" 403
+    bind wt0
 }
 
 (cloudflared_only) {
@@ -27,7 +26,6 @@
 	respond @denied "Forbidden" 403
 }
 
-# TODO: also include LAN access
 (private) {
 	{args[0]}.p.{$DOMAIN} {
 		import netbird_only

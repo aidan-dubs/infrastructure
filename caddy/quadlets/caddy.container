@@ -3,9 +3,11 @@ AddCapability=NET_ADMIN
 ContainerName=caddy
 UserNS=auto
 Image=localhost/caddy:latest
-Network=caddy.network:ip=10.12.0.2
-PublishPort=0.0.0.0:80:80
-PublishPort=0.0.0.0:443:443
+Network=host
+DNS=10.12.0.1
+# Network=caddy.network:ip=10.12.0.2
+# PublishPort=0.0.0.0:80:80
+# PublishPort=0.0.0.0:443:443
 Pull=never
 Secret=cloudflare_api_token
 Volume=/etc/caddy:/etc/caddy:Z
