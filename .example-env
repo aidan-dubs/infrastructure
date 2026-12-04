@@ -1,0 +1,6 @@
+DOMAIN=example.com
+SMTP_HOST=smtp.example.com
+SMTP_PORT=465
+SMTP_SECURE=SSL/TLS
+SMTP_USER=
+SMTP_PASS=
