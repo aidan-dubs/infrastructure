@@ -5,9 +5,12 @@ Environment=IMMICH_CONFIG_FILE=/etc/immich/immich-config.json
 Image=ghcr.io/immich-app/immich-server:v3
 Volume=immich-library.volume:/data
 Volume=/etc/localtime:/etc/localtime:ro
+Environment=DB_HOSTNAME=immmich-db
 Secret=immich-db-password,type=env,target=DB_PASSWORD
 AddDevice=nvidia.com/gpu=all
 Volume=immich-config.volume:/etc/immich:ro
+Network=immich.network
+Network=caddy.network
 
 [Service]
 Restart=always
