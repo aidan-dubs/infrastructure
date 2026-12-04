@@ -31,10 +31,15 @@ Secret=smtp-pass,type=env,target=AUTHENTIK_EMAIL__PASSWORD
 Secret=vaultwarden-oauth-client-id,type=env,target=SSO_CLIENT_ID
 Secret=vaultwarden-oauth-client-secret,type=env,target=SSO_CLIENT_SECRET
 
+# Keep disabled unless needed
+Secret=vaultwarden-admin-token,type=env,target=ADMIN_TOKEN
+
 [Unit]
 Wants=authentik.target
 Wants=caddy.service
 After=caddy.service
+Requires=podman-secret-gen@vaultwarden-admin-token.service
+After=podman-secret-gen@vaultwarden-admin-token.service
 Requires=podman-secret-gen@vaultwarden-oauth-client-id.service
 Requires=podman-secret-gen@vaultwarden-oauth-client-secret.service
 After=podman-secret-gen@vaultwarden-oauth-client-id.service
