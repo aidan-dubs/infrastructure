@@ -44,7 +44,7 @@ entries:
         - matching_mode: strict
           url: !Format ["https://photos.%s/user-settings", !Env DOMAIN]
         - matching_mode: strict
-          url: !Format ["app.immich:///oauth-callback", !Env DOMAIN]
+          url: !Format ["app.immich:///oauth-callback"]
       signing_key:
         !Find [
           authentik_crypto.certificatekeypair,
