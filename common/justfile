@@ -43,7 +43,14 @@ env:
     TMPFILE=$(mktemp --suffix .conf) || exit 1
     trap 'rm -f "$TMPFILE"' EXIT
 
-    envsubst '$DOMAIN' < ./environment > $TMPFILE
+    (
+        set -a
+        source .env
+        set +a
+        VARS=$(printf '${%s} ' $(grep -vE '^\s*(#|$)' .env | cut -d= -f1))
+        envsubst "$VARS" < ./environment > "$TMPFILE"
+    )
+
     sudo install -CD -m 644 -o root -g root $TMPFILE /etc/environment
 
     sudo install -CD -m 644 -o root -g root ./systemd/system.conf.d/10-global-env.conf \
