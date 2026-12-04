@@ -193,15 +193,15 @@
     "additionalDomains": []
   },
   "passwordLogin": {
-    "enabled": true
+    "enabled": false
   },
   "reverseGeocoding": {
     "enabled": true
   },
   "server": {
-    "externalDomain": "",
+    "externalDomain": "photos.${DOMAIN}",
     "loginPageMessage": "",
-    "publicUsers": true
+    "publicUsers": false
   },
   "storageTemplate": {
     "enabled": false,
