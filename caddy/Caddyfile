@@ -1,7 +1,7 @@
 {
 # Set the ACME DNS challenge provider to use Cloudflare for all sites
     acme_dns cloudflare {file./run/secrets/cloudflare_api_token}
-    resolvers 1.1.1.1 1.0.0.1
+    tls_resolvers 1.1.1.1 1.0.0.1
 
     dynamic_dns {
         provider cloudflare {file./run/secrets/cloudflare_api_token}
