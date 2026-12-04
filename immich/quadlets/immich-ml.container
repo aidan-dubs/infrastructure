@@ -5,6 +5,8 @@ Image=ghcr.io/immich-app/immich-machine-learning:v3-cuda
 Volume=immich-ml.volume:/cache
 AddDevice=nvidia.com/gpu=all
 Network=immich.network
+Environment=MACHINE_LEARNING_WORKERS=1
+Environment=MACHINE_LEARNING_MODEL_TTL=30
 
 [Service]
 Restart=always
