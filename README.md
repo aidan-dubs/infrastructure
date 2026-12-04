@@ -1,9 +1,9 @@
 # Infrastructure
 
 This repo is how I deploy most of my self-hosted services. I
-run as many things as possible rootless podman quadlets. I
-have a single Dell Poweredge r730 running a custom Fedora
-IoT image, which you can find at
+run as many things as possible podman quadlets. I have a
+single Dell Poweredge r730 running a custom Fedora IoT
+image, which you can find at
 [aidan-dubs/os-images](https://github.com/aidan-dubs/os-images).
 
 ## Todo
