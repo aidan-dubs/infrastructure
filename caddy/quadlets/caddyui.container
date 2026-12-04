@@ -7,5 +7,9 @@ PublishPort=0.0.0.0:8573:8080
 Volume=caddyui_data:/data
 Volume=/etc/caddy:/etc/caddy:Z
 
+[Unit]
+After=caddy.service
+BindsTo=caddy.service
+
 [Install]
 WantedBy=default.target
