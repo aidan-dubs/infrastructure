@@ -14,6 +14,15 @@ Secret=forgejo-lfs-jwt-secret
 Network=caddy.network
 Notify=healthy
 
+Environment=FORGEJO__mailer__ENABLED=true
+Environment=FORGEJO__mailer__SMTP_ADDR=${SMTP_HOST}
+Environment=FORGEJO__mailer__SMTP_PORT=${SMTP_PORT}
+Environment=FORGEJO__mailer__PROTOCOL=smtps
+Environment=FORGEJO__mailer__FROM='"Forge" <forge@${DOMAIN}>'
+Environment=FORGEJO__mailer__USER=${SMTP_USER}
+Environment=ENABLE_NOTIFY_MAIL=true
+Secret=smtp-pass,type=env,target=FORGEJO__mailer__PASSWD
+
 HealthCmd=curl -fsS http://localhost:3000/api/healthz
 HealthInterval=30s
 HealthTimeout=5s
