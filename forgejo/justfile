@@ -6,18 +6,7 @@ set unstable
 [private]
 q-restart: (common::q-restart "forgejo")
 
-install: install-config install-quadlet install-tmpfiles install-caddyfile
-
-[cache(inputs=["./app.ini"])]
-[private]
-[script]
-install-config:
-    echo "Installing Forgejo config"
-    TMPFILE=$(mktemp --suffix .conf) || exit 1
-    trap 'rm -f "$TMPFILE"' EXIT
-    envsubst '$DOMAIN' < ./app.ini > $TMPFILE
-    sudo install -CD $TMPFILE /etc/forgejo/app.ini
-    just q-restart
+install: install-quadlet install-tmpfiles install-caddyfile
 
 [cache(inputs=split(`find ./quadlets/ -type f`, "\n"))]
 [private]

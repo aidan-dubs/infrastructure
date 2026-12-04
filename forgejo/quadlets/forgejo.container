@@ -5,7 +5,6 @@ Image=codeberg.org/forgejo/forgejo:17-rootless
 UserNS=auto
 #Exec=forgejo web --config /etc/forgejo/app.ini --work-path /var/lib/forgejo
 PublishPort=2222:2222
-Volume=/etc/forgejo:/etc/forgejo:z,U
 Volume=/var/lib/forgejo:/var/lib/forgejo:z,U
 Secret=forgejo-secret-key
 Secret=forgejo-internal-token
@@ -25,6 +24,62 @@ Environment=FORGEJO__mailer__FROM="Forge <forge@${DOMAIN}>"
 Environment=FORGEJO__mailer__USER=${SMTP_USER}
 Environment=FORGEJO__service__ENABLE_NOTIFY_MAIL=true
 Secret=smtp-pass,type=env,target=FORGEJO__mailer__PASSWD
+
+
+Environment=FORGEJO____APP_NAME=Forge
+Environment=FORGEJO____RUN_MODE=prod
+Environment=FORGEJO____WORK_PATH=/var/lib/forgejo
+Environment=FORGEJO__server__APP_DATA_PATH=/var/lib/forgejo
+Environment=FORGEJO__server__DOMAIN=forge.${DOMAIN}
+Environment=FORGEJO__server__ROOT_URL=https://forge.${DOMAIN}:443/
+Environment=FORGEJO__server__HTTP_PORT=3000
+Environment=FORGEJO__server__SSH_ROOT_PATH=/var/lib/forgejo/.ssh
+Environment=FORGEJO__server__LFS_JWT_SECRET_URI=file:/run/secrets/forgejo-lfs-jwt-secret
+Environment=FORGEJO__oauth2__JWT_SECRET_URI=file:/run/secrets/forgejo-oauth2-jwt-secret
+Environment=FORGEJO__server__START_SSH_SERVER=true
+Environment=FORGEJO__server__SSH_LISTEN_PORT=2222
+Environment=FORGEJO__database__DB_TYPE=sqlite3
+Environment=FORGEJO__database__PATH=/var/lib/forgejo/forgejo.db
+Environment=FORGEJO__security__INSTALL_LOCK=true
+Environment=FORGEJO__security__SECRET_KEY_URI=file:/run/secrets/forgejo-secret-key
+Environment=FORGEJO__security__INTERNAL_TOKEN_URI=file:/run/secrets/forgejo-internal-token
+Environment=FORGEJO__oauth2__ENABLED=true
+Environment=FORGEJO__log__MODE=console
+Environment=FORGEJO__log__LEVEL=Info
+Environment=FORGEJO__log__ROOT_PATH=/var/lib/forgejo/log
+Environment=FORGEJO__service__REGISTER_EMAIL_CONFIRM=false
+Environment=FORGEJO__service__REGISTER_MANUAL_CONFIRM=false
+Environment=FORGEJO__service__DISABLE_REGISTRATION=false
+Environment=FORGEJO__service__ALLOW_ONLY_EXTERNAL_REGISTRATION=true
+Environment=FORGEJO__service__REQUIRE_SIGNIN_VIEW=false
+Environment=FORGEJO__service__ENABLE_BASIC_AUTHENTICATION=false
+Environment=FORGEJO__service__DEFAULT_ALLOW_CREATE_ORGANIZATION=true
+Environment=FORGEJO__service__DEFAULT_USER_VISIBILITY=limited
+Environment=FORGEJO__service__DEFAULT_ORG_VISIBILITY=limited
+Environment=FORGEJO__service__ENABLE_TIMETRACKING=false
+Environment=FORGEJO__service__DEFAULT_ENABLE_TIMETRACKING=false
+Environment=FORGEJO__service__SHOW_REGISTRATION_BUTTON=false
+Environment=FORGEJO__service__ENABLE_INTERNAL_SIGNIN=false
+Environment=FORGEJO__service__AUTO_WATCH_NEW_REPOS=true
+Environment=FORGEJO__service__AUTO_WATCH_ON_CHANGES=false
+Environment=FORGEJO__repository__DEFAULT_PRIVATE=private
+Environment=FORGEJO__repository__ENABLE_PUSH_CREATE_USER=true
+Environment=FORGEJO__repository__ENABLE_PUSH_CREATE_ORG=true
+Environment=FORGEJO__repository__DISABLED_REPO_UNITS="repo.wiki, repo.issues, repo.projects"
+Environment=FORGEJO__repository__DEFAULT_REPO_UNITS=repo.code,repo.releases,repo.pulls,repo.packages,repo.actions
+Environment=FORGEJO__repository__DEFAULT_MIRROR_REPO_UNITS=repo.code,repo.releases,repo.issues,repo.wiki,repo.projects,repo.packages
+Environment=FORGEJO__repository__DEFAULT_BRANCH=main
+Environment=FORGEJO__repository__DEFAULT_MERGE_STYLE=rebase
+Environment=FORGEJO__repository__DEFAULT_THEME=forgejo-auto
+# Environment=FORGEJO__markdown__CUSTOM_URL_SCHEMES=
+Environment=FORGEJO__markdown__ENABLE_MATH=true
+Environment=FORGEJO__admin__USER_DISABLED_FEATURES=deletion,manage_gpg_keys,manage_password
+Environment=FORGEJO__oauth2_client__OPENID_CONNECT_SCOPES="profile email"
+Environment=FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION=true
+Environment=FORGEJO__oauth2_client__USERNAME=nickname
+Environment=FORGEJO__oauth2_client__UPDATE_AVATAR=true
+Environment=FORGEJO__oauth2_client__ACCOUNT_LINKING=auto
+
 
 HealthCmd=curl -fsS http://localhost:3000/api/healthz
 HealthInterval=30s
