@@ -1,7 +1,7 @@
-import private cockpit {
-    reverse_proxy cockpit-bastion:9090 {
-        transport http {
-            tls_insecure_skip_verify
-        }
-    }
-}
+#import private cockpit {
+#    reverse_proxy cockpit-bastion:9090 {
+#        transport http {
+#            tls_insecure_skip_verify
+#        }
+#    }
+#}

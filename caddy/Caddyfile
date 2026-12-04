@@ -18,28 +18,6 @@
 
 }
 
-(netbird_only) {
-    bind wt0
-}
-
-(cloudflared_only) {
-	@denied not remote_ip 127.0.0.1 ::1
-	respond @denied "Forbidden" 403
-}
-
-(private) {
-	{args[0]}.p.{$DOMAIN} {
-		import netbird_only
-		{block}
-	}
-}
-
-(protected) {
-	{args[0]}.{$DOMAIN} {
-		import cloudflared_only
-		{block}
-	}
-}
 
 (public) {
 	{args[0]}.{$DOMAIN} {
