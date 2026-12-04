@@ -18,12 +18,12 @@
     "gopSize": 0,
     "maxBitrate": "0",
     "preferredHwDevice": "auto",
-    "preset": "ultrafast",
+    "preset": "p4",
     "refs": 0,
     "targetAudioCodec": "aac",
     "targetResolution": "720",
     "targetVideoCodec": "h264",
-    "temporalAQ": false,
+    "temporalAQ": true,
     "threads": 0,
     "tonemap": "hable",
     "transcode": "required",
@@ -50,16 +50,16 @@
   },
   "job": {
     "backgroundTask": {
-      "concurrency": 5
+      "concurrency": 16
     },
     "faceDetection": {
-      "concurrency": 2
+      "concurrency": 8
     },
     "library": {
-      "concurrency": 5
+      "concurrency": 16
     },
     "metadataExtraction": {
-      "concurrency": 5
+      "concurrency": 24
     },
     "migration": {
       "concurrency": 5
@@ -68,22 +68,22 @@
       "concurrency": 5
     },
     "ocr": {
-      "concurrency": 1
+      "concurrency": 6
     },
     "search": {
-      "concurrency": 5
+      "concurrency": 8
     },
     "sidecar": {
       "concurrency": 5
     },
     "smartSearch": {
-      "concurrency": 2
+      "concurrency": 8
     },
     "thumbnailGeneration": {
-      "concurrency": 3
+      "concurrency": 24
     },
     "videoConversion": {
-      "concurrency": 1
+      "concurrency": 2
     }
   },
   "library": {
