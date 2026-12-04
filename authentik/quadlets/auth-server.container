@@ -18,12 +18,12 @@ Network=caddy.network
 Network=auth.network
 Volume=/etc/authentik/blueprints:/blueprints/custom:Z
 
-Environment=AUTHENTIK_EMAIL__HOST=$SMTP_HOST
-Environment=AUTHENTIK_EMAIL__PORT=$SMTP_PORT
-Environment=AUTHENTIK_EMAIL__USERNAME=$SMTP_USER
+Environment=AUTHENTIK_EMAIL__HOST=${SMTP_HOST}
+Environment=AUTHENTIK_EMAIL__PORT=${SMTP_PORT}
+Environment=AUTHENTIK_EMAIL__USERNAME=${SMTP_USER}
 Environment=AUTHENTIK_EMAIL__USE_TLS=false
 Environment=AUTHENTIK_EMAIL__USE_SSL=true
-Environment=AUTHENTIK_EMAIL__FROM=auth@$DOMAIN
+Environment=AUTHENTIK_EMAIL__FROM=auth@${DOMAIN}
 Environment=AUTHENTIK_EMAIL__TIMEOUT=10
 Secret=smtp-pass,type=env,target=AUTHENTIK_EMAIL__PASSWORD
 
