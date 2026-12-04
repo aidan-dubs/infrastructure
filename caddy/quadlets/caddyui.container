@@ -6,6 +6,7 @@ Image=docker.io/applegater/caddyui:latest
 PublishPort=0.0.0.0:8573:8080
 Volume=caddyui_data:/data
 Volume=/etc/caddy:/etc/caddy:Z
+Network=caddy.network
 
 [Unit]
 After=caddy.service
