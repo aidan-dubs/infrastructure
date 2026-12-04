@@ -11,6 +11,7 @@ Secret=forgejo-secret-key
 Secret=forgejo-internal-token
 Secret=forgejo-oauth2-jwt-secret
 Secret=forgejo-lfs-jwt-secret
+Secret=forgejo-oauth2-jwt-secret,type=env,target=FORGEJO__oauth2__JWT_SECRET
 Network=caddy.network
 Notify=healthy
 
@@ -36,7 +37,6 @@ Environment=FORGEJO__server__ROOT_URL=https://forge.${DOMAIN}:443/
 Environment=FORGEJO__server__HTTP_PORT=3000
 Environment=FORGEJO__server__SSH_ROOT_PATH=/var/lib/forgejo/.ssh
 Environment=FORGEJO__server__LFS_JWT_SECRET_URI=file:/run/secrets/forgejo-lfs-jwt-secret
-Environment=FORGEJO__oauth2__JWT_SECRET_URI=file:/run/secrets/forgejo-oauth2-jwt-secret
 Environment=FORGEJO__server__START_SSH_SERVER=true
 Environment=FORGEJO__server__SSH_LISTEN_PORT=2222
 Environment=FORGEJO__database__DB_TYPE=sqlite3
