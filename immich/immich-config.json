@@ -128,7 +128,7 @@
       "minRecognitionScore": 0.8,
       "modelName": "PP-OCRv5_mobile"
     },
-    "urls": ["http://immich-machine-learning:3003"]
+    "urls": ["http://immich-ml:3003"]
   },
   "map": {
     "darkStyle": "https://tiles.immich.cloud/v1/style/dark.json",
