@@ -47,7 +47,7 @@ env:
         set -a
         source ../.env
         set +a
-        VARS=$(printf '${%s} ' $(grep -vE '^\s*(#|$)' .env | cut -d= -f1))
+        VARS=$(printf '${%s} ' $(grep -vE '^\s*(#|$)' ../.env | cut -d= -f1))
         envsubst "$VARS" < ./environment > "$TMPFILE"
     )
 
