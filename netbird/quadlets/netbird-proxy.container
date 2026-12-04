@@ -16,7 +16,7 @@ Environment=NB_PROXY_CERTIFICATE_KEY_FILE=wildcard_.p.${DOMAIN}.key
 Network=caddy.network
 
 
-Image=netbirdio/reverse-proxy:latest
+Image=docker.io/netbirdio/reverse-proxy:latest
 Volume=caddy_data.volume:/caddy-data:ro
 Secret=netbird-proxy-token,type=env,target=NB_PROXY_TOKEN
 
