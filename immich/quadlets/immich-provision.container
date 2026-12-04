@@ -1,11 +1,11 @@
 [Container]
 ContainerName=immich-provision
-# nginx has envsubst
+# Has envsubst
 Image=docker.io/library/nginx:alpine 
 Secret=immich-oauth-client-id,type=env,target=IMMICH-OAUTH-CLIENT
 Secret=immich-oauth-client-secret,type=env,target=IMMICH-OAUTH-SECRET
 Volume=immich-config.volume:/etc/immich
-Volume=/etc/immich/:/tmp/immich/:ZU
+Volume=/etc/immich/:/tmp/immich/:U
 Exec=sh -c 'envsubst < /tmp/immich/immich-config.json > /etc/immich/immich-config.json'
 
 [Service]
