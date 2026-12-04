@@ -7,7 +7,7 @@
     }
   },
   "ffmpeg": {
-    "accel": "true",
+    "accel": "nvenc",
     "accelDecode": true,
     "acceptedAudioCodecs": ["aac", "mp3", "opus"],
     "acceptedContainers": ["mov", "ogg", "webm"],
