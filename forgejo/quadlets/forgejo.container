@@ -3,7 +3,7 @@ AutoUpdate=registry
 ContainerName=forgejo
 Image=codeberg.org/forgejo/forgejo:17-rootless
 UserNS=auto
-Exec=forgejo web --config /etc/forgejo/app.ini --work-path /var/lib/forgejo
+#Exec=forgejo web --config /etc/forgejo/app.ini --work-path /var/lib/forgejo
 PublishPort=2222:2222
 Volume=/etc/forgejo:/etc/forgejo:z,U
 Volume=/var/lib/forgejo:/var/lib/forgejo:z,U
@@ -14,13 +14,16 @@ Secret=forgejo-lfs-jwt-secret
 Network=caddy.network
 Notify=healthy
 
+Environment=GITEA_APP_INI=/etc/forgejo/app.ini
+Environment=GITEA_WORK_DIR=/var/lib/forgejo
+
 Environment=FORGEJO__mailer__ENABLED=true
 Environment=FORGEJO__mailer__SMTP_ADDR=${SMTP_HOST}
 Environment=FORGEJO__mailer__SMTP_PORT=${SMTP_PORT}
 Environment=FORGEJO__mailer__PROTOCOL=smtps
-Environment=FORGEJO__mailer__FROM='"Forge" <forge@${DOMAIN}>'
+Environment=FORGEJO__mailer__FROM="Forge <forge@${DOMAIN}>"
 Environment=FORGEJO__mailer__USER=${SMTP_USER}
-Environment=ENABLE_NOTIFY_MAIL=true
+Environment=FORGEJO__service__ENABLE_NOTIFY_MAIL=true
 Secret=smtp-pass,type=env,target=FORGEJO__mailer__PASSWD
 
 HealthCmd=curl -fsS http://localhost:3000/api/healthz
