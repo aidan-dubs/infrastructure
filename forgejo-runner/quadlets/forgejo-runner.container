@@ -7,7 +7,8 @@ Environment=DOCKER_HOST=unix:///run/podman/podman.sock
 Volume=forgejo-runner.volume:/data
 Volume=forgejo-podsock.volume:/run/podman/
 Volume=/etc/forgejo-runner/:/config/:U
-Tmpfs=/tmp:rw,nosuid,nodev,size=64m
+Volume=forgejo-workspace.volume:/workspace
+Tmpfs=/tmp:rw,nosuid,nodev,size=16G
 Secret=forgejo-runner-token
 Pod=forgejo-runner.pod
 User=0

@@ -7,6 +7,7 @@ runner:
   file: .runner
   capacity: 1
   envs:
+    TMPDIR: /tmp
   env_file: .env
   timeout: 3h
   shutdown_timeout: 3h
@@ -36,8 +37,9 @@ container:
     --volume /var/lib/containers:/var/lib/containers
     --volume /var/tmp/buildah-cache:/var/tmp/buildah-cache
     --volume /var/cache/image-builder/:/var/cache/image-builder/
+    --tmpfs /tmp:rw,nosuid,nodev,exec,size=32G
     --userns=host
-  workdir_parent:
+  workdir_parent: /workspace
   valid_volumes:
     - /var/lib/containers
     - /var/tmp/buildah-cache
