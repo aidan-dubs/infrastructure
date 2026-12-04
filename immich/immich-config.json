@@ -199,7 +199,7 @@
     "enabled": true
   },
   "server": {
-    "externalDomain": "photos.${DOMAIN}",
+    "externalDomain": "https://photos.${DOMAIN}",
     "loginPageMessage": "",
     "publicUsers": false
   },
