@@ -2,8 +2,8 @@
 ContainerName=immich-provision
 # Has envsubst
 Image=docker.io/library/nginx:alpine 
-Secret=immich-oauth-client-id,type=env,target=IMMICH-OAUTH-CLIENT
-Secret=immich-oauth-client-secret,type=env,target=IMMICH-OAUTH-SECRET
+Secret=immich-oauth-client-id,type=env,target=IMMICH_OAUTH_CLIENT
+Secret=immich-oauth-client-secret,type=env,target=IMMICH_OAUTH_SECRET
 Volume=immich-config.volume:/etc/immich
 Volume=/etc/immich/:/tmp/immich/:U
 Exec=sh -c 'envsubst < /tmp/immich/immich-config.json > /etc/immich/immich-config.json'
