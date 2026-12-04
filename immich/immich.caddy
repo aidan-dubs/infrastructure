@@ -1,0 +1,3 @@
+import public photos {
+    reverse_proxy immich-server:8080
+}

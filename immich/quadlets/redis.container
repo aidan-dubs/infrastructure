@@ -1,0 +1,10 @@
+[Container]
+ContainerName=immich_redis
+HealthCmd=redis-cli ping | grep -q PONG || exit 1
+Image=docker.io/valkey/valkey:9
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
