@@ -37,7 +37,7 @@ container:
     --volume /var/lib/containers:/var/lib/containers
     --volume /var/tmp/buildah-cache:/var/tmp/buildah-cache
     --volume /var/cache/image-builder/:/var/cache/image-builder/
-    --tmpfs /tmp:rw,nosuid,nodev,exec,size=32G
+    --tmpfs /tmp:rw,nosuid,nodev,exec,size=64G
     --userns=host
   workdir_parent: /workspace
   valid_volumes:
