@@ -22,11 +22,11 @@ Environment=SMTP_HOST=${SMTP_HOST}
 Environment=SMTP_FROM=vault@${DOMAIN}
 Environment=SMTP_FROM_NAME=Vault
 Environment=SMTP_USERNAME=${SMTP_USER}
-Environment=SMTP_PASSWORD=${SMTP_PASS}
 Environment=SMTP_TIMEOUT=15
 Environment=SMTP_SECURITY=force_tls
 Environment=SMTP_PORT=${SMTP_PORT}
-Secret=smtp-pass,type=env,target=AUTHENTIK_EMAIL__PASSWORD
+Environment=SMTP_AUTH_MECHANISM=Plain
+Secret=smtp-pass,type=env,target=SMTP_PASSWORD
 
 Secret=vaultwarden-oauth-client-id,type=env,target=SSO_CLIENT_ID
 Secret=vaultwarden-oauth-client-secret,type=env,target=SSO_CLIENT_SECRET
