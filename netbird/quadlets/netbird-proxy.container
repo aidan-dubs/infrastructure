@@ -2,7 +2,6 @@
 ContainerName=netbird-proxy
 UserNS=container:caddy
 User=0
-Environment=NB_PROXY_CERTIFICATE_DIRECTORY=/certs
 Environment=NB_PROXY_ALLOW_INSECURE=true
 Environment=NB_PROXY_MANAGEMENT_ADDRESS=https://net.${DOMAIN}
 Environment=NB_PROXY_DOMAIN=p.${DOMAIN}
@@ -23,5 +22,6 @@ Secret=netbird-proxy-token,type=env,target=NB_PROXY_TOKEN
 WantedBy=tier-final
 
 [Unit]
+PartOf=caddy.service
 Requires=podman-secret-exists@netbird-proxy-token.service
 After=podman-secret-exists@netbird-proxy-token.service
