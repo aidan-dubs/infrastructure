@@ -1,4 +1,0 @@
-[Volume]
-Device=tmpfs
-Type=tmpfs
-Options=size=16G

@@ -2,30 +2,20 @@
 ContainerName=forgejo-podman
 Image=localhost/forgejo-podman:latest
 Pull=never
-Exec=podman system service --time=0 unix:///run/podman/podman.sock
+Exec=podman system service --time=0 tcp://0.0.0.0:2375
 AddCapability=All
 AddDevice=/dev/loop-control
 AddDevice=/dev/mapper/control
 AddDevice=/dev/net/tun
 Environment=_CONTAINERS_USE_NATIVE_OVERLAY=1
-Pod=forgejo-runner.pod
 SeccompProfile=unconfined
 SecurityLabelDisable=true
 Sysctl=net.ipv4.ip_forward=1
 Unmask=All
-# Volume=forgejo-podman.volume:/var/lib/containers
-# Volume=forgejo-buildah.volume:/var/tmp/buildah-cache
-# Volume=forgejo-image-builder.volume:/var/cache/image-builder/
+UserNS=auto
+Network=forgejo-runner.network
 
-Volume=forgejo-workspace.volume:/workspace
-Tmpfs=/tmp:rw,nosuid,nodev,size=16G
-Tmpfs=/var/lib/containers:rw,nodev,size=48G
-Tmpfs=/var/tmp/buildah-cache:rw,nosuid,nodev,size=16G
-Tmpfs=/var/cache/image-builder:rw,nosuid,nodev,size=16G
-
-Volume=forgejo-podsock.volume:/run/podman/
 PodmanArgs=--privileged
 
 [Service]
 Restart=always
-
