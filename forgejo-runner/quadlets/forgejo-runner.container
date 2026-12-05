@@ -6,7 +6,7 @@ Exec=/bin/sh -c "id=$(head -c16 /run/secrets/forgejo-runner-token | od -An -tx1 
 Environment=DOCKER_HOST=tcp://forgejo-podman:2375
 Secret=forgejo-runner-token
 Network=forgejo-runner.network
-Volume=forgejo-runner.volume:/data
+Volume=forgejo-runner.volume:/data:U
 Volume=/etc/forgejo-runner/:/config/:U
 UserNS=auto
 
