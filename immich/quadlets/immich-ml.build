@@ -1,0 +1,4 @@
+[Build]
+ImageTag=localhost/immich-ml:latest
+File=immich-ml.Containerfile
+SetWorkingDirectory=./build/

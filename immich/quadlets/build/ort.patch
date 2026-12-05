@@ -1,0 +1,36 @@
+--- ort.orig.py	2026-12-04 17:18:17.401830041 -0700
++++ ort.patched.py	2026-12-04 17:23:28.724985567 -0700
+@@ -97,6 +97,9 @@
+     def infer(
+         self, output_names: list[str] | None, input_feed: ModelInput, run_options: Any = None
+     ) -> list[NDArray[Any]]:
++        if run_options is None:
++            run_options = ort.RunOptions()
++        run_options.add_run_config_entry("memory.enable_memory_arena_shrinkage", f"gpu:{settings.device_id}")
+         with self.lock:
+             outputs: list[NDArray[Any]] = self._session.run(output_names, input_feed, run_options)
+         return outputs
+@@ -186,7 +189,11 @@
+                 case "CPUExecutionProvider":
+                     options = {"arena_extend_strategy": "kSameAsRequested"}
+                 case "CUDAExecutionProvider":
+-                    options = {"arena_extend_strategy": "kSameAsRequested", "device_id": settings.device_id}
++                    options = {
++                        "arena_extend_strategy": "kSameAsRequested",
++                        "device_id": settings.device_id,
++                        "gpu_mem_limit": str(5500 * 1024 * 1024),
++                    }
+                 case "nv_tensorrt_rtx":
+                     options = {"device_id": settings.device_id, "nv_runtime_cache_path": self.directory.as_posix()}
+                 case "MIGraphXExecutionProvider":
+@@ -320,6 +327,10 @@
+             raise ValueError(f"Asked for {shape}, which is none of {list(self.policy.dims)}")
+         with self.locks.setdefault(shape, Lock()):  # requests arrive together for a graph none of them has
+             if (graph := self.graphs.get(shape)) is None:
++                if not self.dynamic and len(self.graphs) >= 2:
++                    oldest = next(iter(self.graphs))
++                    log.debug(f"Evicting cached graph for {oldest} to free VRAM")
++                    del self.graphs[oldest]
+                 log.debug(f"Building a graph for {shape}")
+                 spec = GraphSpec(
+                     self.model_path,

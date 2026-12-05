@@ -1,12 +1,16 @@
 [Container]
 ContainerName=immich-ml
 Environment=MACHINE_LEARNING_MODEL_REVISION=v2
-Image=ghcr.io/immich-app/immich-machine-learning:v3-cuda
+Image=immich-ml.build
 Volume=immich-ml.volume:/cache
 AddDevice=nvidia.com/gpu=all
 Network=immich.network
+
+Environment=MACHINE_LEARNING_MODEL_REVISION=v2
 Environment=MACHINE_LEARNING_WORKERS=1
-Environment=MACHINE_LEARNING_MODEL_TTL=30
+Environment=MACHINE_LEARNING_MODEL_TTL=60
+
+
 
 [Service]
 Restart=always
