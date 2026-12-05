@@ -30,4 +30,10 @@
 
 }
 
+localhost:443 {
+    tls internal
+    respond /health 200
+}
+
+
 import caddy.d/*.caddy

@@ -3,11 +3,15 @@ ContainerName=auth-db
 Environment=POSTGRES_DB=authentik
 ; Environment="POSTGRES_PASSWORD=database password required"
 Environment=POSTGRES_USER=authentik
+
 HealthCmd=pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}
 HealthInterval=30s
 HealthRetries=5
 HealthStartPeriod=20s
 HealthTimeout=5s
+HealthOnFailure=kill
+Notify=healthy
+
 Image=docker.io/library/postgres:16-alpine
 Volume=auth-database.volume:/var/lib/postgresql/data:U
 Secret=PG_PASS,type=env,target=POSTGRES_PASSWORD
@@ -18,11 +22,6 @@ UserNS=auto
 Restart=always
 TimeoutStartSec=180
 
-[Install]
-WantedBy=default.target
-WantedBy=authentik.target
-
 [Unit]
-PartOf=authentik.target
 Requires=podman-secret-gen@PG_PASS.service
 After=podman-secret-gen@PG_PASS.service

@@ -15,20 +15,13 @@ Environment=NB_PROXY_CERTIFICATE_FILE=wildcard_.p.${DOMAIN}.crt
 Environment=NB_PROXY_CERTIFICATE_KEY_FILE=wildcard_.p.${DOMAIN}.key
 Network=caddy.network
 
-
 Image=docker.io/netbirdio/reverse-proxy:latest
 Volume=caddy_data.volume:/caddy-data:ro
 Secret=netbird-proxy-token,type=env,target=NB_PROXY_TOKEN
 
 [Install]
-WantedBy=default.target
+WantedBy=tier-final
 
 [Unit]
-Wants=netbird-dashboard.service
-After=netbird-dashboard.service
-
-BindsTo=caddy.service
-After=caddy.service
-
 Requires=podman-secret-exists@netbird-proxy-token.service
 After=podman-secret-exists@netbird-proxy-token.service

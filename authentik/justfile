@@ -6,13 +6,7 @@ set unstable
 [private]
 q-restart: (common::q-restart "authentik.target")
 
-install: install-target install-quadlet install-tmpfiles install-caddyfile
-
-[cache(inputs=["./systemd/system/authentik.target"])]
-[private]
-[script]
-install-target:
-    sudo install -CD ./systemd/system/authentik.target /etc/systemd/system/
+install: install-quadlet install-tmpfiles install-caddyfile
 
 [cache(inputs=split(`find ./quadlets/ -type f`, "\n"))]
 [private]

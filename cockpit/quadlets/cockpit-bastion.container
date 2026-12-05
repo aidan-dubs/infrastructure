@@ -11,6 +11,4 @@ Restart=always
 TimeoutStartSec=180
 
 [Install]
-WantedBy=default.target
-[Install]
-WantedBy=default.target
+WantedBy=tier-3-mainapps.target

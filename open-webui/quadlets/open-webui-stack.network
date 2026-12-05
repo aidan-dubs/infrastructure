@@ -1,4 +1,1 @@
 [Network]
-
-[Install]
-WantedBy=default.target

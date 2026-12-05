@@ -29,5 +29,3 @@ PodmanArgs=--privileged
 [Service]
 Restart=always
 
-[Install]
-WantedBy=default.target

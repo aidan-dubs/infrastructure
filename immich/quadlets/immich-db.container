@@ -16,6 +16,3 @@ Restart=always
 [Unit]
 Requires=podman-secret-gen@immich-db-password.service
 After=podman-secret-gen@immich-db-password.service
-
-[Install]
-WantedBy=default.target

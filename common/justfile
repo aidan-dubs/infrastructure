@@ -32,7 +32,13 @@ q-tmpfiles:
 q-blueprints:
     touch "{{ blueprints-reload }}"
 
-setup: env containers-user common-tmpfiles
+setup: env containers-user common-tmpfiles targets
+
+[cache(inputs=split(`find ./targets/ -type f`, "\n"))]
+[private]
+[script]
+targets:
+    sudo install -CD -t /etc/systemd/system/ ./targets/* 
 
 [private]
 [script]

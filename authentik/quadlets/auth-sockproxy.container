@@ -10,12 +10,5 @@ ReadOnly=true
 Tmpfs=/run:rw,mode=1777
 Pod=authentik.pod
 
-[Install]
-WantedBy=default.target
-WantedBy=authentik.target
-
-[Unit]
-PartOf=authentik.target
-
 [Service]
 TimeoutStartSec=180

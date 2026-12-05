@@ -9,22 +9,28 @@ Environment=USE_AUTH0=false
 Environment="AUTH_SUPPORTED_SCOPES=openid profile email offline_access"
 Environment=AUTH_REDIRECT_URI=/nb-auth
 Environment=AUTH_SILENT_REDIRECT_URI=/nb-silent-auth
+Environment=LETSENCRYPT_DOMAIN=none
 Image=docker.io/netbirdio/dashboard:latest
 ContainerName=netbird-dashboard
 Network=caddy.network
 Network=netbird.network
 
+Notify=healthy
+HealthCmd=wget --no-verbose --tries=1 --spider http://127.0.0.1
+HealthInterval=10s
+HealthTimeout=5s
+HealthRetries=3
+HealthStartPeriod=10s
+HealthOnFailure=kill
+
 [Service]
 Restart=always
-TimeoutStartSec=300
+TimeoutStartSec=600
 
 [Install]
-WantedBy=default.target
+WantedBy=tier-2-auth.target
 
 [Unit]
-Wants=authentik.target
-Wants=caddy.service
-After=caddy.service
 
 Requires=podman-secret-gen@netbird-oauth-client-id.service
 After=podman-secret-gen@netbird-oauth-client-id.service

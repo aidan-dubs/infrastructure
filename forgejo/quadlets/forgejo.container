@@ -84,13 +84,13 @@ Environment=FORGEJO__oauth2_client__ACCOUNT_LINKING=auto
 HealthCmd=curl -fsS http://localhost:3000/api/healthz
 HealthInterval=30s
 HealthTimeout=5s
-HealthRetries=3
+HealthRetries=5
 HealthStartPeriod=60s
 HealthOnFailure=restart
 
 [Service]
 Restart=always
-TimeoutStartSec=180
+TimeoutStartSec=600
 
 [Unit]
 Requires=podman-secret-gen@forgejo-secret-key.service
@@ -103,4 +103,4 @@ After=podman-secret-gen@forgejo-oauth-client-secret.service
 After=podman-secret-gen@forgejo-internal-token.service
 
 [Install]
-WantedBy=default.target
+WantedBy=tier-3-mainapps.target

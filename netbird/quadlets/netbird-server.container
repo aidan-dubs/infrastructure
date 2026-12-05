@@ -13,10 +13,10 @@ Network=netbird.network
 
 [Service]
 Restart=always
-TimeoutStartSec=300
+TimeoutStartSec=600
 
 [Install]
-WantedBy=default.target
+WantedBy=tier-2-auth.target
 
 [Unit]
 Wants=netbird-dashboard.service

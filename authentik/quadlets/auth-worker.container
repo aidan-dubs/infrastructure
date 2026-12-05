@@ -26,10 +26,11 @@ Environment=AUTHENTIK_EMAIL__TIMEOUT=10
 Secret=smtp-pass,type=env,target=AUTHENTIK_EMAIL__PASSWORD
 
 HealthCmd=ak healthcheck
-HealthInterval=30s
+HealthInterval=45s
 HealthTimeout=10s
-HealthRetries=3
-HealthStartPeriod=60s
+HealthRetries=5
+HealthStartPeriod=600s
+HealthOnFailure=kill
 Notify=healthy
 
 ReloadCmd=ak shell -c "from authentik.blueprints.models import BlueprintInstance; from authentik.blueprints.v1.tasks import apply_blueprint; [apply_blueprint.send(str(bp.pk)) for bp in BlueprintInstance.objects.filter(enabled=True)]"
@@ -37,18 +38,16 @@ ReloadCmd=ak shell -c "from authentik.blueprints.models import BlueprintInstance
 
 [Service]
 Restart=always
-TimeoutStartSec=180
+TimeoutStartSec=600
 
 [Install]
-WantedBy=default.target
-WantedBy=authentik.target
+WantedBy=tier-2-auth.target
 
 [Unit]
 Wants=auth-secrets.service
 After=auth-secrets.service
 
-PartOf=authentik.target
-Requires=auth-sockproxy.service auth-db.service
+Wants=auth-sockproxy.service auth-db.service
 After=auth-sockproxy.service auth-db.service
 
 Requires=podman-secret-exists@smtp-pass.service

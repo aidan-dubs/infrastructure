@@ -18,8 +18,7 @@ Restart=always
 RestartSec=15s
 
 [Install]
-WantedBy=default.target
-
+WantedBy=tier-final.target
 
 [Unit]
 After=forgejo-podman.service

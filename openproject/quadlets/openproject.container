@@ -17,12 +17,9 @@ Network=caddy.network
 Restart=always
 
 [Install]
-WantedBy=default.target
+WantedBy=tier-final.target
 
 [Unit]
-Wants=authentik.target
-Wants=caddy.service
-After=caddy.service
 
 Requires=podman-secret-gen@openproject-key-base.service
 After=podman-secret-gen@openproject-key-base.service

@@ -15,18 +15,18 @@ Volume=caddy_data.volume:/data:U
 Volume=caddy_config.volume:/config:U
 ReloadCmd=caddy reload --config /etc/caddy/Caddyfile --force
 
-HealthCmd=wget -q --spider http://127.0.0.1:2019/config/
+HealthCmd=wget --no-verbose --tries=1 --spider --no-check-certificate https://localhost:443/health || exit 1
 HealthInterval=30s
-HealthTimeout=5s
-HealthRetries=3
-HealthStartPeriod=30s
+HealthTimeout=15s
+HealthRetries=6
+HealthStartPeriod=5m
 HealthOnFailure=kill
-Notify=false
+Notify=healthy
 
 [Service]
 Restart=always
 RestartSec=5s
-TimeoutStartSec=300
+TimeoutStartSec=600
 
 [Unit]
 Requires=caddy-network.service
@@ -35,4 +35,4 @@ Requires=podman-secret-exists@cloudflare_api_token.service
 After=podman-secret-exists@cloudflare_api_token.service
 
 [Install]
-WantedBy=default.target
+WantedBy=tier-1.target

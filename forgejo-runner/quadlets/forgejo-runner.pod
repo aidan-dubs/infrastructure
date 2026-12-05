@@ -10,4 +10,4 @@ Wants=caddy.service
 After=caddy.service
 
 [Install]
-WantedBy=default.target
+WantedBy=tier-final.target

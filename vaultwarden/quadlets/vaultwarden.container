@@ -35,9 +35,6 @@ Secret=vaultwarden-oauth-client-secret,type=env,target=SSO_CLIENT_SECRET
 Secret=vaultwarden-admin-token,type=env,target=ADMIN_TOKEN
 
 [Unit]
-Wants=authentik.target
-Wants=caddy.service
-After=caddy.service
 Requires=podman-secret-gen@vaultwarden-admin-token.service
 After=podman-secret-gen@vaultwarden-admin-token.service
 Requires=podman-secret-gen@vaultwarden-oauth-client-id.service
@@ -50,4 +47,4 @@ Restart=always
 TimeoutStartSec=180
 
 [Install]
-WantedBy=default.target
+WantedBy=tier-final.service

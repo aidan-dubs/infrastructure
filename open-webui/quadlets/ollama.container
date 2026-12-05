@@ -10,6 +10,3 @@ Volume=ollama.volume:/root/.ollama
 [Service]
 Restart=always
 TimeoutStartSec=180
-
-[Install]
-WantedBy=default.target
