@@ -34,13 +34,10 @@ cache:
 container:
   privileged: true
   options: >
-    --volume buildah-storage:/var/lib/containers
     --tmpfs /var/cache/image-builder:rw,nosuid,nodev,exec,size=64G
     --tmpfs /tmp:rw,nosuid,nodev,exec,size=64G
   workdir_parent: /workspace
-  valid_volumes:
-    - buildah-storage
-    - dnf-cache
+  valid_volumes: ["cache-*"]
   force_pull: true
   force_rebuild: false
 
