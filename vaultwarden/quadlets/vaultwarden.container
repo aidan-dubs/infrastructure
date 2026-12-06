@@ -32,7 +32,7 @@ Secret=vaultwarden-oauth-client-id,type=env,target=SSO_CLIENT_ID
 Secret=vaultwarden-oauth-client-secret,type=env,target=SSO_CLIENT_SECRET
 
 # Keep disabled unless needed
-Secret=vaultwarden-admin-token,type=env,target=ADMIN_TOKEN
+# Secret=vaultwarden-admin-token,type=env,target=ADMIN_TOKEN
 
 [Unit]
 Requires=podman-secret-gen@vaultwarden-admin-token.service
