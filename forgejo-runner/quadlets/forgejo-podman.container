@@ -12,7 +12,7 @@ SeccompProfile=unconfined
 SecurityLabelDisable=true
 Sysctl=net.ipv4.ip_forward=1
 Unmask=All
-UserNS=auto
+UserNS=host
 Network=forgejo-runner.network
 
 PodmanArgs=--privileged
