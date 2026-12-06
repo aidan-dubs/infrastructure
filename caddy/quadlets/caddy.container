@@ -35,4 +35,4 @@ Requires=podman-secret-exists@cloudflare_api_token.service
 After=podman-secret-exists@cloudflare_api_token.service
 
 [Install]
-WantedBy=tier-1.target
+WantedBy=tier-1-caddy.target

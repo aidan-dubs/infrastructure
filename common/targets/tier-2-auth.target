@@ -1,3 +1,3 @@
 [Unit]
-Requires=tier-1.target
-After=tier-1.target
+Requires=tier-1-caddy.target
+After=tier-1-caddy.target

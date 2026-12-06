@@ -70,4 +70,4 @@ After=podman-secret-gen@open-webui-oauth-client-secret.service
 Restart=always
 
 [Install]
-WantedBy=tier-final.service
+WantedBy=tier-final.target

@@ -27,7 +27,6 @@ Secret=homarr-oauth-client-secret,type=env,target=AUTH_OIDC_CLIENT_SECRET
 
 
 [Unit]
-
 Requires=podman-secret-gen@homarr-encryption-key.service
 After=podman-secret-gen@homarr-encryption-key.service
 Requires=podman-secret-gen@homarr-oauth-client-id.service

@@ -1,6 +1,6 @@
 [Unit]
-Requires=tier-3.target
-After=tier-3.target
+Requires=tier-3-mainapps.target
+After=tier-3-mainapps.target
 
 [Install]
 WantedBy=default.target

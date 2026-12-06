@@ -36,4 +36,4 @@ After=podman-secret-gen@immich-oauth-client-id.service
 After=podman-secret-gen@immich-oauth-client-secret.service
 
 [Install]
-WantedBy=tier-final.service
+WantedBy=tier-final.target

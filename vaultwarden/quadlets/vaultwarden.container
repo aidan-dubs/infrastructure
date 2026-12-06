@@ -47,4 +47,4 @@ Restart=always
 TimeoutStartSec=180
 
 [Install]
-WantedBy=tier-final.service
+WantedBy=tier-final.target
