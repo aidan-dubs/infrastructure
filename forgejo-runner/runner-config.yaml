@@ -5,7 +5,7 @@ log:
 
 runner:
   file: .runner
-  capacity: 4
+  capacity: 3
   envs:
     TMPDIR: /tmp
   env_file: .env
