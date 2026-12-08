@@ -1,7 +1,6 @@
 [Container]
 ContainerName=forgejo-oauth
-Image=localhost/forgejo-oauth:latest
-Pull=never
+Image=forgejo-oauth.build
 UserNS=auto
 Volume=/etc/forgejo:/etc/forgejo:z,U
 Volume=/var/lib/forgejo:/var/lib/forgejo:z,U
@@ -18,8 +17,6 @@ Type=oneshot
 RemainAfterExit=yes
 
 [Unit]
-Wants=authentik.target
-After=authentik.target
 Wants=caddy.container
 After=caddy.container
 

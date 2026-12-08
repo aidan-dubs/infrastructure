@@ -28,9 +28,10 @@ Environment=AUTHENTIK_EMAIL__TIMEOUT=10
 Secret=smtp-pass,type=env,target=AUTHENTIK_EMAIL__PASSWORD
 
 HealthCmd=ak healthcheck
-HealthInterval=45s
+HealthInterval=1m
 HealthTimeout=10s
 HealthRetries=5
+HealthStartPeriod=5m
 HealthStartPeriod=600s
 HealthOnFailure=kill
 Notify=healthy

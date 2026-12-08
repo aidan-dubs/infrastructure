@@ -4,7 +4,7 @@ set lists
 set unstable
 
 [private]
-q-restart: (common::q-restart "authentik.target")
+q-restart: (common::q-restart "auth-worker auth-server auth-db")
 
 install: install-quadlet install-tmpfiles install-caddyfile
 

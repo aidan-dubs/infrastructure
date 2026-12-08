@@ -32,13 +32,18 @@ q-tmpfiles:
 q-blueprints:
     touch "{{ blueprints-reload }}"
 
-setup: env containers-user common-tmpfiles targets
+setup: env containers containers-user common-tmpfiles targets
 
 [cache(inputs=split(`find ./targets/ -type f`, "\n"))]
 [private]
 [script]
 targets:
     sudo install -CD -t /etc/systemd/system/ ./targets/* 
+
+[private]
+[script]
+containers:
+    sudo install -CD -m 644 -o root -g root -t /etc/containers/ ./containers/*.conf
 
 [private]
 [script]
@@ -59,11 +64,10 @@ env:
 
     sudo install -CD -m 644 -o root -g root $TMPFILE /etc/environment
 
-    sudo install -CD -m 644 -o root -g root ./systemd/system.conf.d/10-global-env.conf \
-        /etc/systemd/system.conf.d/
-
-    sudo install -CD -m 644 -o root -g root ./containers/systemd/container.d/10-global-env.conf \
-        /etc/containers/systemd/container.d/
+    # sudo install -CD -m 644 -o root -g root -t /etc/systemd/system.conf.d/ ./systemd/system.conf.d/10-global-env.conf
+    sudo install -CD -m 644 -o root -g root -t /etc/containers/systemd/container.d ./containers/systemd/container.d/10-global-env.conf
+    sudo install -CD -m 644 -o root -g root -t /etc/systemd/system/service.d/ ./systemd/system/service.d/10-global-env.conf
+        
 
 selinux_files := split(`find /etc/custom-selinux -type f 2>/dev/null || true`, "\n")
 
@@ -77,29 +81,24 @@ selinux:
     done
 
 pod-user := "containers"
-id-range := "1000000:1048576"
+id-range := "2147483647-4294967295"
 
-[cache]
 [private]
 [script]
 containers-user:
     echo "Create containers subuid/gid range"
     if ! id -u "{{ pod-user }}" &>/dev/null; then
-        useradd --create-home --shell /usr/sbin/nologin "{{ pod-user }}"
+        sudo useradd --create-home --shell /usr/sbin/nologin "{{ pod-user }}"
         echo "created user '{{ pod-user }}'"
     fi
 
-    if grep -qE "^{{ pod-user }}:" "/etc/subgid"; then
-        sed "s/{{ pod-user }}:[[:digit:]]*:[[:digit:]]*$/{{ pod-user }}:{{ id-range }}/" /etc/subgid
-    else
-        echo "{{ pod-user }}:{{ id-range }}" >> /etc/subgid
-    fi
+    sudo usermod \
+        --add-subuids "{{ id-range }}" \
+        --add-subgids "{{ id-range }}" \
+        "{{ pod-user }}"
 
-    if grep -qE "^{{ pod-user }}:" "/etc/subuid"; then
-        sed "s/{{ pod-user }}:[[:digit:]]*:[[:digit:]]*$/{{ pod-user }}:{{ id-range }}/" /etc/subuid
-    else
-        echo "{{ pod-user }}:{{ id-range }}" >> /etc/subuid
-    fi
+    sudo podman system migrate
+
 
 [no-cd]
 [script]
@@ -113,7 +112,7 @@ install-quadlet app:
 install-caddyfile app: setup
     echo "Installing {{ app }} caddyfiles"
 
-    sudo install -CD -m 755 -o root -g root ./*.caddy /etc/caddy/caddy.d/
+    sudo install -CD -m 755 -o root -g root -t /etc/caddy/caddy.d/ ./*.caddy 
     just common q-caddy
 
 [no-cd]
@@ -121,7 +120,7 @@ install-caddyfile app: setup
 install-tmpfiles app: setup
     echo "Installing {{ app }} tmpfiles"
 
-    sudo install -CD -m 755 -o root -g root ./tmpfiles.d/* /etc/tmpfiles.d/
+    sudo install -CD -m 755 -o root -g root -t /etc/tmpfiles.d/ ./tmpfiles.d/* 
     just common q-tmpfiles
 
 [no-cd]
@@ -129,7 +128,7 @@ install-tmpfiles app: setup
 install-selinux app: setup
     echo "Installing {{ app }} selinux mods"
 
-    sudo install -CD -m 755 -o root -g root ./selinux/*.mods /etc/custom-selinux/
+    sudo install -CD -m 755 -o root -g root -t /etc/custom-selinux/ ./selinux/*.mods 
     just common q-selinux 
 
 [no-cd]
@@ -137,18 +136,19 @@ install-selinux app: setup
 install-auth app: setup
     echo "Installing {{ app }} authentik blueprints"
 
-    sudo install -CD -m 755 -o root -g root ./authentik/*.yaml /etc/authentik/blueprints/
-    sudo install -CD -m 755 -o root -g root ./authentik/*.conf /etc/containers/systemd/authentik/auth-secrets.container.d/
+    sudo install -CD -m 755 -o root -g root -t /etc/authentik/blueprints/ ./authentik/*.yaml 
+    sudo install -CD -m 755 -o root -g root -t /etc/containers/systemd/authentik/auth-secrets.container.d/ ./authentik/*.conf 
     just common q-blueprints
 
 [private]
 [script]
 common-tmpfiles:
     echo "Install common tmpfiles"
-    sudo install -CD -m 755 -o root -g root ./tmpfiles.d/* /etc/tmpfiles.d/
+    sudo install -CD -m 755 -o root -g root -t /etc/tmpfiles.d/ ./tmpfiles.d/* 
     sudo systemd-tmpfiles --create --prefix=/var --prefix=/etc 2>/dev/null
 
-post: tmpfiles selinux restart reload-caddy blueprints
+post: tmpfiles selinux 
+# post: tmpfiles selinux restart reload-caddy blueprints
 
 [script]
 restart:

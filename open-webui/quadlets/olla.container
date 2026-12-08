@@ -11,7 +11,7 @@ HealthTimeout=5s
 Image=ghcr.io/thushan/olla:latest
 Network=open-webui-stack.network
 Pull=missing
-Volume=%E/olla/config.yaml:/app/config.yaml:ro,z
+Volume=/etc/olla/config.yaml:/app/config.yaml:ro,z
 
 [Unit]
 After=ollama.service
