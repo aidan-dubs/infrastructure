@@ -2,7 +2,7 @@
 AddDevice=nvidia.com/gpu=all
 AutoUpdate=registry
 ContainerName=jellyfin
-Image=ghcr.io/jellyfin/jellyfin:latest
+Image=ghcr.io/jellyfin/jellyfin:12
 Network=caddy.network
 PublishPort=8096:8096
 PublishPort=7359:7359/udp
