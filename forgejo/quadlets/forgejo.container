@@ -37,7 +37,7 @@ Environment=FORGEJO__server__HTTP_PORT=3000
 Environment=FORGEJO__server__SSH_ROOT_PATH=/var/lib/forgejo/.ssh
 Environment=FORGEJO__server__START_SSH_SERVER=true
 Environment=FORGEJO__server__SSH_LISTEN_PORT=2222
-Environment=FORGEJO__server__SSH_PORT=22
+Environment=FORGEJO__server__SSH_PORT=2222
 Environment=FORGEJO__server__SSH_DOMAIN=forge.${DOMAIN}
 Environment=FORGEJO__database__DB_TYPE=sqlite3
 Environment=FORGEJO__database__PATH=/var/lib/forgejo/forgejo.db
