@@ -2,12 +2,12 @@
 AddDevice=nvidia.com/gpu=all
 AutoUpdate=registry
 ContainerName=jellyfin
-Image=ghcr.io/jellyfin/jellyfin:12
+Image=ghcr.io/jellyfin/jellyfin:latest
 Network=caddy.network
 PublishPort=8096:8096
 PublishPort=7359:7359/udp
 PublishPort=1900:1900/udp
-Pull=never
+Pull=missing
 Volume=jellyfin.volume:/config
 Volume=/srv/media-library:/data
 ShmSize=1g
