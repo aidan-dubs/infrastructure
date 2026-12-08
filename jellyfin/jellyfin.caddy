@@ -1,2 +1,3 @@
 import public jellyfin {
     reverse_proxy http://jellyfin:8096 
+}
