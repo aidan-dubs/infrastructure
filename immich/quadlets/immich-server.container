@@ -27,6 +27,9 @@ After=immich-redis.container
 Wants=immich-db.container
 After=immich-db.container
 
+Wants=immich-ml.container
+After=immich-ml.container
+
 Requires=podman-secret-gen@immich-db-password.service
 After=podman-secret-gen@immich-db-password.service
 
