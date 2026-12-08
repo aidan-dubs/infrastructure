@@ -1,7 +1,2 @@
 import public jellyfin {
-    reverse_proxy https://jellyfin:8096 {
-        transport http {
-            tls_insecure_skip_verify
-        }
-    }
-}
+    reverse_proxy http://jellyfin:8096 
