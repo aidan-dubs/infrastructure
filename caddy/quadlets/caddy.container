@@ -11,7 +11,7 @@ Volume=/etc/caddy:/etc/caddy:Z
 Volume=caddy_data.volume:/data:U
 Volume=caddy_config.volume:/config:U
 ReloadCmd=caddy reload --config /etc/caddy/Caddyfile --force
-NetworkAlias=forgejo.${DOMAIN}
+NetworkAlias=forge.${DOMAIN}
 
 HealthCmd=wget --no-verbose --tries=1 --spider --no-check-certificate https://localhost:443/health || exit 1
 HealthInterval=30s
