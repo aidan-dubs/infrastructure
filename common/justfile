@@ -147,8 +147,8 @@ common-tmpfiles:
     sudo install -CD -m 755 -o root -g root -t /etc/tmpfiles.d/ ./tmpfiles.d/* 
     sudo systemd-tmpfiles --create --prefix=/var --prefix=/etc 2>/dev/null
 
-post: tmpfiles selinux 
-# post: tmpfiles selinux restart reload-caddy blueprints
+# post: tmpfiles selinux 
+post: tmpfiles selinux restart reload-caddy blueprints
 
 [script]
 restart:
