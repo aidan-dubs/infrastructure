@@ -22,6 +22,8 @@ Secret=netbird-proxy-token,type=env,target=NB_PROXY_TOKEN
 WantedBy=tier-final.target
 
 [Unit]
+Wants=caddy.service
+After=caddy.service
 PartOf=caddy.service
 Requires=podman-secret-exists@netbird-proxy-token.service
 After=podman-secret-exists@netbird-proxy-token.service
