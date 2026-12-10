@@ -13,7 +13,6 @@ Environment=LETSENCRYPT_DOMAIN=none
 Image=docker.io/netbirdio/dashboard:latest
 ContainerName=netbird-dashboard
 Network=caddy.network
-Network=netbird.network
 
 Notify=healthy
 HealthCmd=wget --no-verbose --tries=1 --spider http://127.0.0.1
