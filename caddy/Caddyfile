@@ -17,7 +17,13 @@
 	}
     admin 0.0.0.0:2019
 
+    log {
+		output stderr
+		format journald
+	}
+
 }
+
 
 
 (public) {
