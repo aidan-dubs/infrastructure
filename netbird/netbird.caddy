@@ -1,16 +1,16 @@
 import public net {
-    @grpc {
-        path /signalexchange.SignalExchange/* /management.ManagementService/* /management.ProxyService/*
-    }
-    reverse_proxy @grpc h2c://netbird-server:80 {
-        flush_interval -1
-        transport http {
-            versions h2c 2
-            read_timeout 0
-            write_timeout 0
-        }
-    }
+    # Native gRPC (needs HTTP/2 cleartext to backend)
+    @grpc header Content-Type application/grpc*
+    reverse_proxy @grpc h2c://netbird-server:80
+
+    # Combined server paths (relay, signal, management, OAuth2)
+    @backend path /relay* /ws-proxy/* /api/* /oauth2/*
+    reverse_proxy @backend netbird-server:80
+
+    # Dashboard (everything else)
+    reverse_proxy /* netbird-dashboard:80
 }
+
 
 
 import public *.p {

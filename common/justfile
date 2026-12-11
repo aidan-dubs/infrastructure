@@ -85,7 +85,6 @@ id-range := "2147483647-4294967295"
 
 [private]
 [script]
-[cache(extra = `id -u containers 2>/dev/null; grep "^containers:" /etc/subuid /etc/subgid 2>/dev/null || true`)]
 containers-user:
     echo "Create containers subuid/gid range"
     if ! id -u "{{ pod-user }}" &>/dev/null; then
@@ -97,8 +96,6 @@ containers-user:
         --add-subuids "{{ id-range }}" \
         --add-subgids "{{ id-range }}" \
         "{{ pod-user }}"
-
-    sudo podman system migrate
 
 
 [no-cd]
