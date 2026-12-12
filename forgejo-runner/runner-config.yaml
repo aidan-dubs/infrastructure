@@ -6,8 +6,6 @@ log:
 runner:
   file: .runner
   capacity: 3
-  envs:
-    TMPDIR: /workspace/.build-tmp
   env_file: .env
   timeout: 3h
   shutdown_timeout: 3h
