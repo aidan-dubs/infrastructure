@@ -16,6 +16,7 @@ Unmask=All
 UserNS=host
 Network=forgejo-runner.network
 Network=caddy.network
+Volume=forgejo-podman.volume:/var/lib/containers
 
 PodmanArgs=--privileged
 
