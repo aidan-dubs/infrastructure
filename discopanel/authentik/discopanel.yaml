@@ -54,10 +54,38 @@ entries:
       name: DiscoPanel
       provider: !KeyOf discopanel-oauth-provider
       meta_launch_url: !Format ["https://mc.%s", !Env DOMAIN]
+  - model: authentik_core.group
+    identifiers:
+      name: gaming-admin
+    attrs:
+      is_superuser: false
+  - model: authentik_core.group
+    identifiers:
+      name: gaming-user
+    attrs:
+      is_superuser: false
   - model: authentik_policies.policybinding
     identifiers:
       target: !Find [authentik_core.application, [slug, discopanel]]
       group: !Find [authentik_core.group, [name, users]]
+      order: 0
+    attrs:
+      enabled: true
+      negate: false
+      timeout: 30
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !Find [authentik_core.application, [slug, discopanel]]
+      group: !Find [authentik_core.group, [name, gaming-user]]
+      order: 0
+    attrs:
+      enabled: true
+      negate: false
+      timeout: 30
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !Find [authentik_core.application, [slug, discopanel]]
+      group: !Find [authentik_core.group, [name, gaming-admin]]
       order: 0
     attrs:
       enabled: true
