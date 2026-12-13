@@ -15,6 +15,7 @@ Volume=/run/podman/podman.sock:/var/run/docker.sock:z
 Volume=disco-panel-data:/app/data
 Volume=disco-panel-backups:/app/backups
 Volume=disco-panel-tmps:/app/tmp
+Network=caddy.network
 Secret=discopanel-oauth-client-secret,type=env,target=DISCOPANEL_AUTH_OIDC_CLIENT_SECRET
 Secret=discopanel-oauth-client-id,type=env,target=DISCOPANEL_AUTH_OIDC_CLIENT_ID
 
