@@ -1,0 +1,3 @@
+import public mc {
+    reverse_proxy discopanel:8080
+}

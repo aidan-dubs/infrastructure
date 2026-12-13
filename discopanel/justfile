@@ -1,0 +1,28 @@
+mod common '../common/justfile'
+
+set lists
+set unstable
+
+[private]
+q-restart: (common::q-restart "discopanel")
+
+install: install-quadlet install-caddyfile install-auth
+
+[cache(inputs=split(`find ./quadlets/ -type f`, "\n"))]
+[private]
+[script]
+install-quadlet:
+    just common install-quadlet discopanel
+    just q-restart
+
+[cache(inputs=split(`find ./ -type f -name '*.caddy'`, "\n"))]
+[private]
+[script]
+install-caddyfile:
+    just common install-caddyfile discopanel
+
+[cache(inputs=split(`find ./authentik/ -type f`, "\n"))]
+[private]
+[script]
+install-auth:
+    just common install-auth discopanel
