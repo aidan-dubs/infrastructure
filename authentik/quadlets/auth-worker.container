@@ -8,7 +8,7 @@ Exec=worker
 Image=ghcr.io/goauthentik/server:2026.8.7
 Pod=authentik.pod
 ShmSize=512mb
-Volume=auth-data.volume:/data
+Volume=auth-data.volume:/data:z
 Volume=auth-certs.volume:/certs
 Volume=auth-templates.volume:/templates
 Secret=PG_PASS,type=env,target=AUTHENTIK_POSTGRESQL__PASSWORD
