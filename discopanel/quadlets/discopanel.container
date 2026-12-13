@@ -2,6 +2,7 @@
 ContainerName=discopanel
 Environment=DISCOPANEL_DATA_DIR=/app/data
 Environment=DISCOPANEL_PROXY_BASE_URL=mc.${DOMAIN}
+Environment=DISCOPANEL_PROXY_TRUSTED_EDGE=true
 Environment=DISCOPANEL_AUTH_LOCAL_ENABLED=false
 Environment=DISCOPANEL_AUTH_OIDC_ENABLED=true
 Environment=DISCOPANEL_HOST_DATA_PATH=/opt/discopanel/data
