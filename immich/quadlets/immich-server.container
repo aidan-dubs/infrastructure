@@ -2,8 +2,9 @@
 ContainerName=immich-server
 Environment=TZ=America/Denver
 Environment=IMMICH_CONFIG_FILE=/etc/immich/immich-config.json
-Image=ghcr.io/immich-app/immich-server:v3
+Image=ghcr.io/immich-app/immich-server:v4
 Volume=immich-library.volume:/data
+Volume=immich-cache.volume:/cache
 Volume=/etc/localtime:/etc/localtime:ro
 Environment=DB_HOSTNAME=immich-db
 Environment=REDIS_HOSTNAME=immich-redis
